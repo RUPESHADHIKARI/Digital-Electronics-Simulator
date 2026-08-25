@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rup_dev — Modern Digital Logic Circuit Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== Landing Page ===== -->
+  <div id="landing" class="landing">
+    <canvas id="landing-canvas"></canvas>
+    <div class="landing-grid"></div>
+
+    <div class="landing-wrap">
+      <header class="landing-hero">
+        <div class="hero-title">
+          <span class="logo">◈</span>
+          <span class="brand-name">Rup<span class="accent">_dev</span></span>
+        </div>
+        <p class="hero-subtitle">Modern Digital Logic Circuit Simulator</p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn-primary">Launch Simulator</a>
+          <button id="btn-docs" class="btn-ghost">Documentation</button>
+        </div>
+      </header>
+
+      <section class="features">
+        <div class="feature-card">
+          <div class="feat-ico">⚡</div>
+          <h3>Real-Time Simulation</h3>
+          <p>Accurate event-driven engine with true 0/1/X/Z logic and edge-triggered sequentials.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-ico">🔗</div>
+          <h3>Premium Wiring</h3>
+          <p>Smooth bezier wires, auto-routing, snap-to-pin and live green/gray/orange signal coloring.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-ico">🧩</div>
+          <h3>Drag &amp; Drop</h3>
+          <p>Place gates, adders, muxes, flip-flops, registers, counters and TTL circuits from the palette.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-ico">⏱</div>
+          <h3>Sequential Logic</h3>
+          <p>Build from SR/JK/D/T flip-flops, shift registers and up/down counters to RAM and ROM.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-ico">⚙️</div>
+          <h3>Transistor Logic</h3>
+          <p>Create NPN/PNP, MOS and resistor circuits and design transistor-level TTL inverters and NAND.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-ico">💾</div>
+          <h3>Save &amp; Load</h3>
+          <p>Export circuits to PNG, SVG or JSON, import them back and share your designs.</p>
+        </div>
+      </section>
+
+      <section class="devs">
+        <h3>Developed by</h3>
+        <div class="dev-row">
+          <div class="dev-card">
+            <span class="dev-logo">◈</span>
+            <b>Rupesh Adhikari</b>
+          </div>
+          <div class="dev-card">
+            <span class="dev-logo">◈</span>
+            <b>Krischal Pathak</b>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="landing-footer">
+      <span>© 2026 Rup_dev — a modern digital logic circuit simulator built from scratch.</span>
+      <a class="company" href="https://www.instagram.com/pixnpatch_/" target="_blank" rel="noopener" title="Visit Pixnpatch on Instagram">
+        <span class="company-logo">◈</span> Developed by <b>Pixnpatch</b> <span class="ig">@ pixnpatch_</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- ===== Documentation modal ===== -->
+  <div id="docs-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="btn-docs-close" class="modal-close" title="Close">✕</button>
+      <h2>Rup_dev Documentation</h2>
+      <div class="docs-body">
+        <h3>Getting started</h3>
+        <ul>
+          <li><b>Drag</b> a component from the left palette onto the canvas, or click one then click on the canvas to place it.</li>
+          <li><b>Drag</b> from an <b>output pin</b> (circle on the right of a part) to an <b>input pin</b> to wire them together.</li>
+          <li>Click any <b>Input / Clock</b> to toggle its value.</li>
+        </ul>
+        <h3>Simulation</h3>
+        <ul>
+          <li><b>Run</b> advances every clock at the selected speed (Hz). <b>Step</b> advances clocks once for debugging sequential circuits.</li>
+          <li>Logic levels: <span class="ok">green = HIGH (1)</span>, <span class="muted">gray = LOW (0)</span>, <span style="color:#fb923c">orange = undefined (X)</span>.</li>
+        </ul>
+        <h3>Circuit management</h3>
+        <ul>
+          <li><b>Save (Ctrl+S)</b> downloads the current circuit as JSON.</li>
+          <li><b>Load (Ctrl+O)</b> imports a previously saved JSON file.</li>
+          <li>Export to <b>PNG</b> or <b>SVG</b> with the toolbar buttons.</li>
+          <li><b>Undo (Ctrl+Z) / Redo (Ctrl+Y)</b> to navigate history.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

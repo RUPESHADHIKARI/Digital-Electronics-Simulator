@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rup_dev — Digital Logic Circuit Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== Simulator (opens directly, like CircuitVerse) ===== -->
+  <div id="simulator">
+    <div id="toast"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◈</span>
+        <span class="brand-name">Rup<span class="accent">_dev</span></span>
+        <span class="tagline">digital logic simulator</span>
+      </div>
+      <div class="controls">
+        <button id="btn-select" class="btn" title="Select / move / wire">🖱 Select</button>
+        <button id="btn-run" class="btn run">▶ Run</button>
+        <button id="btn-step" class="btn" title="Advance all clocks by one step">Step</button>
+        <select id="speed" title="Simulation speed" class="sel">
+          <option value="1">1 Hz</option>
+          <option value="2" selected>2 Hz</option>
+          <option value="4">4 Hz</option>
+          <option value="8">8 Hz</option>
+        </select>
+        <button id="btn-rotate" class="btn" title="Rotate selection (R)">↻</button>
+        <button id="btn-delete" class="btn" title="Delete selection (Del)">🗑</button>
+        <button id="btn-zoom-out" class="btn" title="Zoom out">−</button>
+        <button id="btn-zoom-in" class="btn" title="Zoom in">+</button>
+        <button id="btn-fit" class="btn" title="Fit circuit to view">⤢</button>
+        <button id="btn-undo" class="btn" title="Undo (Ctrl+Z)">↶</button>
+        <button id="btn-redo" class="btn" title="Redo (Ctrl+Y)">↷</button>
+        <button id="btn-save" class="btn" title="Save JSON (Ctrl+S)">💾</button>
+        <button id="btn-load" class="btn" title="Load JSON (Ctrl+O)">📂</button>
+        <button id="btn-png" class="btn" title="Export the canvas as a PNG image">PNG</button>
+        <button id="btn-svg" class="btn" title="Export the circuit as an SVG image">SVG</button>
+        <button id="btn-clear" class="btn" title="Clear circuit">Clear</button>
+        <select id="examples" class="sel examples" title="Load an example circuit"></select>
+        <button id="btn-docs" class="btn" title="Documentation">?</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="palette">
+        <div class="panel-title">Components</div>
+        <input id="palette-search" type="text" placeholder="Search components…" />
+        <div id="palette-groups" class="pal-scroll"></div>
+      </aside>
+
+      <section class="canvas-wrap">
+        <canvas id="canvas"></canvas>
+        <div id="minimap"></div>
+        <div id="status" class="status"></div>
+        <div class="hint"><b>Drag</b> components from the left onto the canvas, or click one then click the canvas • <b>Drag</b> output pin → input pin to wire • <b>Drag</b> input pin → input pin to tie (short) them, e.g. NAND as NOT • Click Input/Clock to toggle • <b>Del</b> delete • <b>R</b> rotate • <b>Left-drag</b> on empty canvas pans • <b>Wheel</b> zoom</div>
+      </section>
+
+      <aside class="props">
+        <div class="panel-title">Properties</div>
+        <div id="props-content"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Rup_dev — logic gates, universal gates, adders, encoders/decoders, mux/demux, flip-flops, registers, counters and transistor-level TTL/CMOS circuits.</span>
+      <a class="company" href="https://www.instagram.com/pixnpatch_/" target="_blank" rel="noopener" title="Visit Pixnpatch on Instagram">
+        <span class="company-logo">◈</span> Developed by <b>Pixnpatch</b> <span class="ig">@ pixnpatch_</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- ===== Documentation modal ===== -->
+  <div id="docs-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="btn-docs-close" class="modal-close" title="Close">✕</button>
+      <h2>Rup_dev Documentation</h2>
+      <div class="docs-body">
+        <h3>Getting started</h3>
+        <ul>
+          <li><b>Drag</b> a component from the left palette onto the canvas, or click one then click on the canvas to place it.</li>
+          <li><b>Drag</b> from an <b>output pin</b> (circle on the right of a part) to an <b>input pin</b> to wire them together.</li>
+          <li>Click any <b>Input / Clock</b> to toggle its value. Click a wire to select and delete it.</li>
+        </ul>
+        <h3>Simulation</h3>
+        <ul>
+          <li><b>Run</b> advances every clock at the selected speed (Hz). <b>Step</b> advances clocks once for debugging sequential circuits.</li>
+          <li>Logic levels: <span class="ok">green = HIGH (1)</span>, <span class="muted">gray = LOW (0)</span>, <span style="color:#fb923c">orange = undefined (X)</span>.</li>
+          <li>Transistor / TTL circuits use a three-state net solver: strong drivers (power, grounds, digital outputs) resolve against weak pull resistors, and MOSFET channels connect nodes.</li>
+        </ul>
+        <h3>Circuit management</h3>
+        <ul>
+          <li><b>Save (Ctrl+S)</b> downloads the current circuit as JSON.</li>
+          <li><b>Load (Ctrl+O)</b> imports a previously saved JSON file.</li>
+          <li>Export to <b>PNG</b> or <b>SVG</b> with the toolbar buttons.</li>
+          <li><b>Undo (Ctrl+Z) / Redo (Ctrl+Y)</b> to navigate history.</li>
+        </ul>
+        <h3>Keyboard shortcuts</h3>
+        <table class="kbd-table">
+          <tr><td>Ctrl+Z</td><td>Undo</td></tr>
+          <tr><td>Ctrl+Y</td><td>Redo</td></tr>
+          <tr><td>Ctrl+S</td><td>Save JSON</td></tr>
+          <tr><td>Ctrl+O</td><td>Load JSON</td></tr>
+          <tr><td>Ctrl+C</td><td>Copy selection</td></tr>
+          <tr><td>Ctrl+V</td><td>Paste clipboard</td></tr>
+          <tr><td>Delete</td><td>Delete selection</td></tr>
+          <tr><td>Space / Left-drag</td><td>Pan view</td></tr>
+          <tr><td>R</td><td>Rotate selected</td></tr>
+          <tr><td>Wheel</td><td>Zoom</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Truth Table modal ===== -->
+  <div id="tt-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="btn-tt-close" class="modal-close" title="Close">✕</button>
+      <div id="tt-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== Error modal ===== -->
+  <div id="error-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="btn-error-close" class="modal-close" title="Close">✕</button>
+      <h2>Error</h2>
+      <p id="error-message"></p>
+    </div>
+  </div>
+
+  <script src="js/defs.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
